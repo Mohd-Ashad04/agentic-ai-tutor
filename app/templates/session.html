@@ -1,0 +1,665 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agentic Tutoring - Session</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .session-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .session-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: -1px -1px 20px -1px;
+        }
+        .session-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .progress-section {
+            margin-bottom: 20px;
+        }
+        .progress-section .progress {
+            height: 8px;
+            background-color: #e9ecef;
+        }
+        .content-area {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            padding: 20px;
+        }
+        @media (max-width: 992px) {
+            .content-area {
+                grid-template-columns: 1fr;
+            }
+        }
+        .tabs-container {
+            background: white;
+        }
+        .nav-tabs {
+            border-bottom: 2px solid #e9ecef;
+        }
+        .nav-tabs .nav-link {
+            color: #6c757d;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            font-weight: 500;
+        }
+        .nav-tabs .nav-link:hover {
+            color: #667eea;
+            background-color: #f8f9fa;
+        }
+        .nav-tabs .nav-link.active {
+            color: #667eea;
+            background-color: transparent;
+            border-bottom-color: #667eea;
+        }
+        .tab-content {
+            padding: 20px 0;
+        }
+        .lesson-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+        .lesson-card h5 {
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .lesson-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .question-box {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+        .question-box strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .answer-input {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            width: 100%;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: #667eea;
+            border: none;
+        }
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+        .flashcard {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        .flashcard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        .flashcard.flipped {
+            background: #667eea;
+            color: white;
+        }
+        .flashcard-content {
+            font-size: 24px;
+            font-weight: 500;
+            word-wrap: break-word;
+        }
+        .flashcard-label {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+        .rating-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn-sm {
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+        .side-panel {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+        }
+        .side-panel h5 {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .notes-box {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 13px;
+            min-height: 150px;
+            resize: none;
+            font-family: 'Courier New', monospace;
+        }
+        .status-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        .step-item {
+            padding: 15px;
+            border-left: 4px solid #ddd;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .step-item:hover {
+            border-left-color: #667eea;
+            background: #f0f2f9;
+        }
+        .step-item.expanded {
+            border-left-color: #667eea;
+            background: white;
+            padding: 15px;
+        }
+        .step-content {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .btn-group-vertical {
+            width: 100%;
+        }
+        .btn-group-vertical .btn {
+            text-align: left;
+            justify-content: flex-start;
+        }
+        .hint-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #333;
+        }
+        .summary-text {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 6px;
+            line-height: 1.8;
+            color: #333;
+            font-size: 14px;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        .spinner-border {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+<div class="container-lg mt-5 mb-5">
+    <div class="session-container">
+        <!-- Header -->
+        <div class="session-header">
+            <h1>🎓 Learning Session</h1>
+            <p class="mb-0"><strong>Session ID:</strong> <code>{{ session_id }}</code></p>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section" style="padding: 0 20px; margin-top: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span id="status-text" style="font-weight: 500; color: #667eea;">Loading...</span>
+                <span id="progress-percent" style="font-weight: 600; color: #333;">0%</span>
+            </div>
+            <div class="progress">
+                <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Main Content -->
+            <div class="tabs-container">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#lessons" role="tab" aria-selected="true">📖 Lessons</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#flashcards" role="tab" aria-selected="false">🎴 Flashcards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#stepwise" role="tab" aria-selected="false">📋 Step-by-Step</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#examples" role="tab" aria-selected="false">💡 Examples</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#hints-summary" role="tab" aria-selected="false">📚 Summary</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- Lessons Tab -->
+                    <div class="tab-pane fade show active" id="lessons" role="tabpanel">
+                        <div id="lessons-content" class="loading">
+                            <div class="spinner-border spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>
+                            Loading lessons...
+                        </div>
+                    </div>
+
+                    <!-- Flashcards Tab -->
+                    <div class="tab-pane fade" id="flashcards" role="tabpanel">
+                        <div id="flashcards-content">
+                            <div id="flashcard-display" class="flashcard" data-flipped="false">
+                                <div class="flashcard-label">Click to reveal answer</div>
+                                <div class="flashcard-content">Loading flashcard...</div>
+                            </div>
+                            <div class="rating-buttons">
+                                <button class="btn btn-sm btn-outline-danger" onclick="submitReview(0)" aria-label="Again">❌ Again</button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="submitReview(1)" aria-label="Hard">😰 Hard</button>
+                                <button class="btn btn-sm btn-outline-success" onclick="submitReview(2)" aria-label="Good">✅ Good</button>
+                            </div>
+                            <div style="text-align: center; margin-top: 20px;">
+                                <button class="btn btn-sm btn-primary" onclick="nextFlashcard()">Next Card →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Tab -->
+                    <div class="tab-pane fade" id="stepwise" role="tabpanel">
+                        <div id="stepwise-content" class="loading">
+                            <div class="spinner-border spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>
+                            Loading steps...
+                        </div>
+                    </div>
+
+                    <!-- Examples Tab -->
+                    <div class="tab-pane fade" id="examples" role="tabpanel">
+                        <div id="examples-content" class="loading">
+                            <div class="spinner-border spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>
+                            Loading examples...
+                        </div>
+                    </div>
+
+                    <!-- Hints & Summary Tab -->
+                    <div class="tab-pane fade" id="hints-summary" role="tabpanel">
+                        <div id="summary-content">
+                            <button class="btn btn-primary mb-3" onclick="loadSummary()" aria-label="Generate session summary">📄 Get Session Summary</button>
+                            <div id="summary-display" style="margin-top: 20px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Panel -->
+            <div class="side-panel">
+                <h5>📝 Quick Actions</h5>
+                
+                <div style="margin-bottom: 20px;">
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="loadSummary()" aria-label="Load summary">Summary</button>
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="downloadNotes()" aria-label="Download notes">Download Notes</button>
+                    <button class="btn btn-sm btn-outline-secondary w-100" onclick="location.reload()" aria-label="Refresh">Refresh</button>
+                </div>
+
+                <h5 style="margin-top: 30px;">📌 Notes</h5>
+                <textarea class="notes-box" id="notes-area" placeholder="Add your notes here... They're saved locally!" aria-label="Notes area"></textarea>
+                <button class="btn btn-sm btn-success w-100 mt-2" onclick="saveNotes()" aria-label="Save notes">💾 Save Notes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const sessionId = "{{ session_id }}";
+    const token = localStorage.getItem('tutorToken') || 'demo-token';
+    let currentFlashcard = null;
+    let pollInterval = null;
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        loadNotes();
+        startPolling();
+        loadFlashcard();
+    });
+
+    // Session polling
+    function startPolling() {
+        poll();
+        if (pollInterval) clearInterval(pollInterval);
+        pollInterval = setInterval(poll, 1000);
+    }
+
+    async function poll() {
+        try {
+            const res = await fetch(`/api/session/${sessionId}/status`, {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            if (res.status !== 200) {
+                document.getElementById('status-text').innerText = 'Error loading session';
+                return;
+            }
+            const data = await res.json();
+            updateStatus(data);
+        } catch (e) {
+            console.error('Poll error:', e);
+        }
+    }
+
+    function updateStatus(data) {
+        document.getElementById('status-text').innerText = `Status: ${data.status} • Topic: ${data.topic || 'N/A'}`;
+        document.getElementById('progress-percent').innerText = data.progress + '%';
+        document.getElementById('progress-bar').style.width = data.progress + '%';
+        document.getElementById('progress-bar').setAttribute('aria-valuenow', data.progress);
+
+        // Render lessons
+        renderLessons(data.lessons || []);
+        renderStepwise(data.lessons || []);
+        renderExamples(data.lessons || []);
+
+        if (data.status === 'ready' && pollInterval) {
+            clearInterval(pollInterval);
+        }
+    }
+
+    function renderLessons(lessons) {
+        const container = document.getElementById('lessons-content');
+        if (lessons.length === 0) {
+            container.innerHTML = '<p class="text-muted">No lessons yet.</p>';
+            return;
+        }
+
+        let html = '';
+        for (const lesson of lessons) {
+            html += `
+                <div class="lesson-card">
+                    <h5>${escapeHtml(lesson.title)}</h5>
+                    <p>${escapeHtml(lesson.content).replace(/\n/g, '<br>')}</p>
+            `;
+            if (lesson.questions && lesson.questions.length) {
+                for (const q of lesson.questions) {
+                    html += `
+                        <div class="question-box">
+                            <strong>Q: ${escapeHtml(q.question)}</strong>
+                            <input type="text" class="answer-input" id="a-${q.id}" placeholder="Your answer">
+                            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                                <button class="btn btn-sm btn-primary" onclick="submitAnswer('${q.id}')" aria-label="Submit answer">Submit</button>
+                                <button class="btn btn-sm btn-outline-info" onclick="getHint('${q.id}')" aria-label="Get hint">💡 Hint</button>
+                            </div>
+                            <div id="fb-${q.id}" style="margin-top: 10px; padding: 10px; background: #e7f3ff; border-radius: 4px; display: none; color: #004085; font-size: 13px;"></div>
+                            <div id="hint-${q.id}" style="margin-top: 10px;"></div>
+                        </div>
+                    `;
+                }
+            }
+            html += '</div>';
+        }
+        container.innerHTML = html;
+    }
+
+    function renderStepwise(lessons) {
+        const container = document.getElementById('stepwise-content');
+        if (lessons.length === 0) {
+            container.innerHTML = '<p class="text-muted">No steps yet.</p>';
+            return;
+        }
+
+        let html = '';
+        for (let i = 0; i < lessons.length; i++) {
+            const lesson = lessons[i];
+            html += `
+                <div class="step-item" onclick="toggleStep(this)">
+                    <strong>Step ${i + 1}: ${escapeHtml(lesson.title)}</strong>
+                    <div class="step-content" style="display: none;">
+                        ${escapeHtml(lesson.content).replace(/\n/g, '<br>')}
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    function renderExamples(lessons) {
+        const container = document.getElementById('examples-content');
+        if (lessons.length === 0) {
+            container.innerHTML = '<p class="text-muted">No examples yet.</p>';
+            return;
+        }
+
+        let html = '';
+        for (const lesson of lessons) {
+            html += `
+                <div class="lesson-card">
+                    <h5>Example: ${escapeHtml(lesson.title)}</h5>
+                    <p>
+                        <strong>Concept:</strong> ${escapeHtml(lesson.title)}<br>
+                        <strong>Application:</strong> This lesson teaches you about ${escapeHtml(lesson.title.toLowerCase())}. 
+                        In practice, you would apply these concepts to solve real-world problems.
+                    </p>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+
+    function toggleStep(element) {
+        const content = element.querySelector('.step-content');
+        element.classList.toggle('expanded');
+        if (content) {
+            content.style.display = content.style.display === 'none' ? 'block' : 'none';
+        }
+    }
+
+    async function submitAnswer(qid) {
+        const val = document.getElementById('a-' + qid).value;
+        if (!val.trim()) {
+            alert('Please enter an answer');
+            return;
+        }
+
+        try {
+            const res = await fetch(`/api/session/${sessionId}/answer`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                body: JSON.stringify({ question_id: qid, answer: val })
+            });
+            const r = await res.json();
+            const fbDiv = document.getElementById('fb-' + qid);
+            if (fbDiv) {
+                fbDiv.style.display = 'block';
+                fbDiv.innerHTML = `<strong>Score: ${r.score}/1.0</strong><br>${escapeHtml(r.feedback)}`;
+            }
+        } catch (e) {
+            alert('Error submitting answer: ' + e.message);
+        }
+    }
+
+    async function getHint(qid) {
+        try {
+            const res = await fetch(`/api/session/${sessionId}/hint?question_id=${qid}`, {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await res.json();
+            const hintDiv = document.getElementById('hint-' + qid);
+            if (hintDiv) {
+                hintDiv.innerHTML = `<div class="hint-box">${escapeHtml(data.hint)}</div>`;
+            }
+        } catch (e) {
+            console.error('Hint error:', e);
+        }
+    }
+
+    async function loadFlashcard() {
+        try {
+            const res = await fetch(`/api/session/${sessionId}/flashcard`, {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            if (res.status === 404) {
+                document.getElementById('flashcards-content').innerHTML = '<p class="text-muted">No flashcards available.</p>';
+                return;
+            }
+            const data = await res.json();
+            currentFlashcard = data;
+            displayFlashcard(data);
+        } catch (e) {
+            console.error('Flashcard error:', e);
+        }
+    }
+
+    function displayFlashcard(card) {
+        const display = document.getElementById('flashcard-display');
+        display.setAttribute('data-flipped', 'false');
+        display.classList.remove('flipped');
+        display.innerHTML = `
+            <div class="flashcard-label">Front</div>
+            <div class="flashcard-content">${escapeHtml(card.front || 'Loading...')}</div>
+        `;
+        display.onclick = flipFlashcard;
+    }
+
+    function flipFlashcard() {
+        const display = document.getElementById('flashcard-display');
+        const isFlipped = display.getAttribute('data-flipped') === 'true';
+        if (isFlipped) {
+            display.setAttribute('data-flipped', 'false');
+            display.classList.remove('flipped');
+            display.innerHTML = `
+                <div class="flashcard-label">Front</div>
+                <div class="flashcard-content">${escapeHtml(currentFlashcard.front)}</div>
+            `;
+        } else {
+            display.setAttribute('data-flipped', 'true');
+            display.classList.add('flipped');
+            display.innerHTML = `
+                <div class="flashcard-label">Back</div>
+                <div class="flashcard-content">${escapeHtml(currentFlashcard.back)}</div>
+            `;
+        }
+    }
+
+    async function submitReview(rating) {
+        try {
+            const res = await fetch(`/api/session/${sessionId}/review`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                body: JSON.stringify({ rating: rating })
+            });
+            if (res.status === 200) {
+                nextFlashcard();
+            }
+        } catch (e) {
+            alert('Error recording review: ' + e.message);
+        }
+    }
+
+    function nextFlashcard() {
+        loadFlashcard();
+    }
+
+    async function loadSummary() {
+        try {
+            const res = await fetch(`/api/session/${sessionId}/summary`, {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await res.json();
+            const display = document.getElementById('summary-display');
+            display.innerHTML = `<div class="summary-text">${escapeHtml(data.summary).replace(/\n/g, '<br>')}</div>`;
+        } catch (e) {
+            alert('Error loading summary: ' + e.message);
+        }
+    }
+
+    function saveNotes() {
+        const notes = document.getElementById('notes-area').value;
+        localStorage.setItem(`notes-${sessionId}`, notes);
+        alert('Notes saved locally!');
+    }
+
+    function loadNotes() {
+        const notes = localStorage.getItem(`notes-${sessionId}`) || '';
+        document.getElementById('notes-area').value = notes;
+    }
+
+    function downloadNotes() {
+        const notes = document.getElementById('notes-area').value;
+        const json = {
+            sessionId: sessionId,
+            timestamp: new Date().toISOString(),
+            notes: notes
+        };
+        const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `notes-${sessionId}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+</script>
+</body>
+</html>
